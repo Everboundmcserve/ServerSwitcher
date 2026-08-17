@@ -1,0 +1,54 @@
+# ServerSwitcher
+# Server names must match [servers] in velocity.toml (case-insensitive).
+# After editing: /serverswitcher reload
+#
+# Placeholders in messages: {server}  {fallback}
+
+pterodactyl:
+  url: "https://panel.example.com"
+  api-key: ""
+  # Client API key (ptlc_...). Empty api-key disables start/stop.
+
+storage:
+  type: file
+  # type: mysql
+  # mysql:
+  #   host: localhost
+  #   port: 3306
+  #   database: serverswitcher
+  #   username: switcher
+  #   password: ""
+  #   pool-size: 5
+
+start-timeout-seconds: 90
+# How long a just-started backend is treated as starting (blocks idle auto-stop).
+# Offline first join kicks with messages.starting and starts the backend.
+# An already-connected player stays put and only receives that message.
+
+messages:
+  notify-message: "<yellow>That server is offline. Sending you to <white>{fallback}</white>."
+  starting: "<yellow>Server is restarting, connect again later."
+  start-failed: "<red>Could not start {server}."
+  maintenance: "<red>{server} is under maintenance."
+  # notify-message: ""
+
+# Per-server settings.
+#   fallback          Offline redirect target. Unlisted / empty = no fallback.
+#   pterodactyl-id    Short panel id (not the numeric admin id). Empty = no power control.
+#   maintenance       true|false pins this server and overrides file/MySQL.
+#                     Omit to use /serverswitcher maintenance (storage).
+#   auto-stop         Stop via Pterodactyl after idle-seconds with nobody online.
+#   idle-seconds      Empty time before auto-stop. Minimum 10. Default 300.
+servers:
+  lobby:
+    auto-stop: false
+    # fallback: limbo
+    # pterodactyl-id: "abcd1234"
+    # maintenance: false
+    # idle-seconds: 300
+  survival:
+    fallback: lobby
+    # pterodactyl-id: "efgh5678"
+    # maintenance: true
+    # auto-stop: true
+    # idle-seconds: 300

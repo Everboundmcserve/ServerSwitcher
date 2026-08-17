@@ -1,0 +1,10 @@
+{
+  "id": "serverswitcher",
+  "name": "ServerSwitcher",
+  "version": "${version}",
+  "main": "com.owenqwen.serverSwitcher.ServerSwitcher",
+  "url": "https://owenqwen.com",
+  "authors": [
+    "Owen Qwen"
+  ]
+}
